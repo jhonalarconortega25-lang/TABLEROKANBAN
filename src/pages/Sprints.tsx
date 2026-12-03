@@ -221,7 +221,7 @@ function SprintModal({ value, onClose }: { value: Sprint | 'new' | null; onClose
   return (
     <Modal open onClose={onClose} title={value === 'new' ? 'Nuevo sprint' : `Editar Sprint ${value.number}`} footer={<><Button onClick={onClose}>Cancelar</Button><Button variant="primary" onClick={save}>Guardar</Button></>}>
       <form className="grid grid-cols-1 gap-3.5 sm:grid-cols-4" onSubmit={(e) => { e.preventDefault(); save(); }}>
-        <Field label="Número *" error={errors.number}><Input type="number" min={1} value={form.number} onChange={(e) => set({ number: Number(e.target.value) })} invalid={!!errors.number} /></Field>
+        <Field label="Número *" error={errors.number}><Input type="number" min={0} value={form.number} onChange={(e) => set({ number: Number(e.target.value) })} invalid={!!errors.number} /></Field>
         <Field label="Nombre *" error={errors.name} className="sm:col-span-3"><Input autoFocus value={form.name} onChange={(e) => set({ name: e.target.value })} invalid={!!errors.name} placeholder="Ej. Recolección de datos" /></Field>
         <Field label="Objetivo" className="sm:col-span-4"><Textarea rows={2} value={form.goal} onChange={(e) => set({ goal: e.target.value })} placeholder="¿Qué debe lograr el equipo en este sprint?" /></Field>
         <Field label="Inicio *" error={errors.startDate} className="sm:col-span-2"><Input type="date" value={form.startDate} onChange={(e) => set({ startDate: e.target.value })} /></Field>

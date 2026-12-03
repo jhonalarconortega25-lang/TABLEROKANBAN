@@ -3,10 +3,16 @@
 import type { ChecklistItem, Meeting, Member, PlannerData, Priority, Sprint, Task, TaskStatus } from '../types';
 import { shiftISO, todayISO } from './dates';
 import { uid } from './id';
+import { createProjectData } from './projectData';
 
 const at = (iso: string, hour = 10) => `${iso}T${String(hour).padStart(2, '0')}:00:00.000Z`;
 
-export function createSeedData(today = todayISO()): PlannerData {
+export function createSeedData(): PlannerData {
+  return createProjectData();
+}
+
+/** Datos de ejemplo genéricos (ya no se cargan por defecto). */
+export function createGenericDemoData(today = todayISO()): PlannerData {
   const d = (n: number) => shiftISO(today, n);
   const created = at(d(-28));
 

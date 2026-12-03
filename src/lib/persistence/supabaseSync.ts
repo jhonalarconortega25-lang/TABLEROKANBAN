@@ -7,6 +7,8 @@ import { create } from 'zustand';
 import { usePlanner, selectData, sanitize } from '../../store/usePlanner';
 import type { PlannerData } from '../../types';
 import { IS_ARTIFACT } from '../backend';
+import { createSeedData } from '../seed';
+import { RELEASE_MARKER_ID } from '../projectData';
 
 type Collection = 'members' | 'sprints' | 'tasks' | 'meetings' | 'milestones' | 'history';
 const COLLECTIONS: Collection[] = ['members', 'sprints', 'tasks', 'meetings', 'milestones', 'history'];
@@ -179,7 +181,15 @@ export async function startSupabaseSync(override?: SupabaseClient) {
   useSyncStatus.setState({ mode: 'supabase', ok: false, loaded: false, detail: 'Conectando con la base de datos del equipo…' });
   try {
     const remote = await fetchAll(client);
-    if (remote) {
+    if (remote && !remote.history.some((h) => h.id === RELEASE_MARKER_ID)) {
+      // La base aún no tiene la versión publicada del proyecto: se reemplaza una sola vez.
+      const release = createSeedData();
+      await pushDiff(client, remote, release);
+      applyingRemote = true;
+      usePlanner.getState().replaceAll(release);
+      applyingRemote = false;
+      lastSynced = selectData(usePlanner.getState());
+    } else if (remote) {
       applyingRemote = true;
       usePlanner.getState().replaceAll(remote);
       applyingRemote = false;

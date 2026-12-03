@@ -346,7 +346,9 @@ const creator = (set: SetFn, get: () => PlannerState): PlannerState => {
 
 const persistOptions = {
       name: STORAGE_KEY,
-      version: 1,
+      // v2: se reemplazan los datos guardados por el proyecto real completado (lib/projectData.ts).
+      version: 2,
+      migrate: () => createSeedData(),
       storage: createJSONStorage(() => localStorage),
       partialize: (s: PlannerState): PlannerData => ({ project: s.project, members: s.members, sprints: s.sprints, tasks: s.tasks, meetings: s.meetings, milestones: s.milestones, history: s.history }),
       merge: (persisted: unknown, current: PlannerState) => ({ ...current, ...sanitize(persisted as PlannerData) }),
