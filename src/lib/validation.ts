@@ -32,7 +32,7 @@ export function validateSprint(s: Partial<Sprint>, others: Sprint[] = []): Error
   return clean<Sprint>({
     name: required(s.name, 'El nombre', 80),
     number:
-      !s.number || s.number < 1
+      s.number === undefined || s.number === null || Number.isNaN(s.number) || s.number < 0
         ? 'Número inválido'
         : others.some((o) => o.number === s.number && o.id !== s.id)
           ? 'Ya existe un sprint con ese número'

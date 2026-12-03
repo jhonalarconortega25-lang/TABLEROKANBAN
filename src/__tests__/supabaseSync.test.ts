@@ -56,17 +56,17 @@ describe('sincronización con Supabase', () => {
     // 1) Base vacía: el primer dispositivo publica el proyecto con el equipo
     expect(db.tables.get('project')!.get('main')).toBeTruthy();
     const names = [...db.tables.get('members')!.values()].map((m) => m.name);
-    expect(names).toEqual(expect.arrayContaining(['Jhon', 'Youssef', 'Mauricio', 'Gabriela', 'Ashley']));
+    expect(names).toEqual(expect.arrayContaining(['Jhon', 'Youssef', 'Mauricio', 'Gabriela', 'Ashly']));
     expect(db.tables.get('tasks')!.size).toBe(usePlanner.getState().tasks.length);
     await tick();
 
     // 2) Cambio local → se sube con nombres de columna en snake_case
-    const task = usePlanner.getState().tasks.find((x) => x.status !== 'done')!;
-    usePlanner.getState().setTaskStatus(task.id, 'done');
+    const task = usePlanner.getState().tasks[0];
+    usePlanner.getState().setTaskStatus(task.id, 'in_progress');
     await __flushForTests();
     const row = db.tables.get('tasks')!.get(task.id)!;
-    expect(row.status).toBe('done');
-    expect(row.completed_at).toBeTruthy();
+    expect(row.status).toBe('in_progress');
+    expect(row.completed_at).toBeNull();
     expect(row).toHaveProperty('assignee_id');
 
     // 3) El eco del propio cambio no provoca nuevas escrituras (sin bucle)

@@ -177,8 +177,9 @@ describe('estadísticas semanales y persistencia', () => {
     const d = data();
     const ids = new Set(d.members.map((m) => m.id));
     expect(d.tasks.every((t) => !t.assigneeId || ids.has(t.assigneeId))).toBe(true);
-    expect(d.sprints.filter((s) => s.status === 'active')).toHaveLength(1);
-    expect(progressOf(d.tasks)).toBeGreaterThan(0);
+    expect(d.sprints.every((s) => s.status === 'finished')).toBe(true);
+    expect(d.tasks.every((t) => t.status === 'done' && t.completedAt && t.sprintId)).toBe(true);
+    expect(progressOf(d.tasks)).toBe(100);
   });
 });
 
